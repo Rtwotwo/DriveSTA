@@ -28,7 +28,7 @@
 ## News
 
 - **2026.11.29** - With further data scaling to **308k**, our Stage 1 and Stage 2 models achieve **95.51** and **95.85 PDMS**, respectively, on NAVTEST across 12,146 scenarios. On HUGSIM across 345 scenarios, Stage 1 achieves **55.02 RC** and **46.34 HD-Score**, while Stage 2 achieves **57.71 RC** and **48.45 HD-Score**.
-- **2026.11.27** - Our 308k Stage 2 model achieves an **AlpaSim scene score of 95.20/100** across **1,485 nuPlan scenarios**.
+- **2026.11.27** - We evaluated **DriveSTA** on **1,485 nuPlan scenarios** in AlpaSim, achieving a **scene score of 95.20/100**.
 - **2026.11.24** - All 51 [HUGSIM demonstrations](https://rtwotwo.github.io/DriveSTA/#hugsim) and the overview video now visualize the recorded 8-waypoint predictions, following the paper's orange trajectory style.
 - **2026.11.23** - Our [paper](https://arxiv.org/abs/2611.27515) is available on arXiv. Explore the method, results and driving demonstrations on the [project page](https://rtwotwo.github.io/DriveSTA/), and find the BibTeX entry in [Citation](#citation).
 - **2026.11.18** - The complete DriveSTA code release is available, including model implementations, parameter configurations, [training](docs/TRAINING.md), [inference and evaluation](docs/INFERENCE.md), and installation and data-preparation tutorials.
