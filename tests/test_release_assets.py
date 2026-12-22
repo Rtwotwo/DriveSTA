@@ -22,6 +22,16 @@ def test_download_plan_uses_canonical_names_without_network(monkeypatch, capsys)
         'weights/Checkpoints/base.ckpt', 'weights/Trajectories/Metadata/drivesta_metadata.tar.gz'}
 
 
+def test_ultra_download_plan(monkeypatch, capsys):
+    names = ['ultra_s1', 'ultra_s2_navtest', 'ultra_s2_hugsim']
+    monkeypatch.setattr(sys, 'argv', ['download_assets', '--profiles', *names, '--plan'])
+    monkeypatch.setitem(sys.modules, 'huggingface_hub', None)
+    download.main()
+    rows = json.loads(capsys.readouterr().out)
+    assert {row['path'] for row in rows} == {f'weights/Checkpoints/{name}.ckpt' for name in names}
+    assert len({row['sha256'] for row in rows}) == len(names)
+
+
 def test_corrupt_download_never_overwrites_existing_asset(tmp_path, monkeypatch):
     root = tmp_path / 'source'
     (root / 'docs/release').mkdir(parents=True)

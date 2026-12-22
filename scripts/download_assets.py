@@ -18,15 +18,17 @@ def sha256(path):
 
 
 def main():
+    inventory = json.loads((ROOT / 'docs/release/files.json').read_text())['files']
+    profiles = [Path(item['path']).stem for item in inventory
+                if item['path'].startswith('weights/Checkpoints/') and item['path'].endswith('.ckpt')]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profiles', nargs='*', choices=['base', 'scale', 'base_proposal', 'scale_proposal'], default=[])
+    parser.add_argument('--profiles', nargs='*', choices=profiles, default=[])
     parser.add_argument('--trajectories', choices=['navtrainval', 'simscale', 'all'])
     parser.add_argument('--metadata', action='store_true')
     parser.add_argument('--destination', type=Path, default=ROOT)
     parser.add_argument('--revision', default='main', help='Pin a Hub commit for reproducibility')
     parser.add_argument('--plan', action='store_true', help='Print selected canonical paths without downloading')
     args = parser.parse_args()
-    inventory = json.loads((ROOT / 'docs/release/files.json').read_text())['files']
     selected = []
     for item in inventory:
         name = item['path']

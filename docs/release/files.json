@@ -1,11 +1,11 @@
 {
   "format": "drivesta_assets_v2",
   "complete": true,
-  "asset_count": 55,
+  "asset_count": 58,
   "archive_count": 49,
-  "checkpoint_count": 4,
+  "checkpoint_count": 7,
   "backbone_file_count": 2,
-  "total_bytes": 162450483539,
+  "total_bytes": 174102320967,
   "files": [
     {
       "path": "weights/Backbones/dinov2/model.safetensors",
@@ -48,6 +48,27 @@
       "bytes": 5693039729,
       "sha256": "03bfda42ae0d1480f25b5adc9e8fe6e958b3c2e13075b6c2af3d447988b7fbe9",
       "verified": "Original archive member SHA256 and extracted-file readback matched"
+    },
+    {
+      "path": "weights/Checkpoints/ultra_s1.ckpt",
+      "kind": "checkpoint",
+      "bytes": 265758098,
+      "sha256": "95eb4290ae3cb9692004b3f278a8548682beb314a4ce82787a2489f718434cde",
+      "verified": "SHA-256 matched the evaluated checkpoint. Strict CPU loading passed."
+    },
+    {
+      "path": "weights/Checkpoints/ultra_s2_navtest.ckpt",
+      "kind": "checkpoint",
+      "bytes": 5693039537,
+      "sha256": "d21ec5463b34eaf1e70c62c8f1368b9391903b27c7ad6e4d1db85bbb89b0210f",
+      "verified": "SHA-256 matched the evaluated checkpoint. Strict CPU loading passed."
+    },
+    {
+      "path": "weights/Checkpoints/ultra_s2_hugsim.ckpt",
+      "kind": "checkpoint",
+      "bytes": 5693039793,
+      "sha256": "75554382e2e5b415d6dd78e542caed85ca316b7b1249678017420c3b4d548cca",
+      "verified": "SHA-256 matched the evaluated checkpoint. Strict CPU loading passed."
     },
     {
       "path": "weights/Trajectories/Metadata/drivesta_metadata.tar.gz",

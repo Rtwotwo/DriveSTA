@@ -4,7 +4,7 @@ The release contains **103,288 Navtrainval scenes in 16 independent shards** and
 **204,831 SimScale scenes in 32 independent shards**. These are trajectory banks;
 images, logs, maps, evaluation caches and EPDMS-mined banks are not included.
 Each `.tar.gz` is a complete archive. Do not concatenate shards.
-The four trained models are directly usable `.ckpt` files under
+The seven released checkpoints are directly usable `.ckpt` files under
 `weights/Checkpoints/` and require no extraction.
 
 ## Download
@@ -13,6 +13,7 @@ Keep the code checkout and its inventories together. Use the release downloader 
 
 ```bash
 python scripts/download_assets.py --profiles base scale base_proposal scale_proposal
+python scripts/download_assets.py --profiles ultra_s1 ultra_s2_navtest ultra_s2_hugsim
 python scripts/download_assets.py --trajectories all
 ```
 
