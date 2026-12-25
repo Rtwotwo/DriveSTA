@@ -27,7 +27,7 @@
 
 ## News
 
-- **2026.12.22** - [DriveSTA Ultra weights](https://huggingface.co/Rtwotwo/DriveSTA/tree/main/weights/Checkpoints) are available. [Ultra S2 for NAVTEST](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_navtest.ckpt?download=true) reaches **95.95 PDMS** across 12,146 scenes. On 345 HUGSIM scenarios, [Ultra S1](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s1.ckpt?download=true) scores **55.02 RC / 46.34 HD-Score** and [Ultra S2 for HUGSIM](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_hugsim.ckpt?download=true) scores **57.71 RC / 48.45 HD-Score**. See [checkpoint selection and 436-scenario results](#ultra-checkpoints).
+- **2026.12.22** - [DriveSTA Ultra weights](https://huggingface.co/Rtwotwo/DriveSTA/tree/main/weights/Checkpoints) are available. [Ultra S2 for NAVTEST](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_navtest.ckpt?download=true) reaches **95.95 PDMS** across 12,146 scenes. On 345 HUGSIM scenarios, [Ultra S1](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s1.ckpt?download=true) scores **55.02 RC / 46.34 HD-Score** and [Ultra S2 for HUGSIM](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_hugsim.ckpt?download=true) scores **57.71 RC / 48.45 HD-Score**. See [Ultra inference instructions](#ultra-inference).
 - **2026.11.29** - With further data scaling to **308k**, our Stage 1 and Stage 2 models achieve **95.51** and **95.85 PDMS**, respectively, on NAVTEST across 12,146 scenarios. On HUGSIM across 345 scenarios, Stage 1 achieves **55.02 RC** and **46.34 HD-Score**, while Stage 2 achieves **57.71 RC** and **48.45 HD-Score**.
 - **2026.11.27** - We evaluated **DriveSTA** on **1,485 nuPlan scenarios** in AlpaSim, achieving a **scene score of 95.20/100**.
 - **2026.11.24** - All 51 [HUGSIM demonstrations](https://rtwotwo.github.io/DriveSTA/#hugsim) and the overview video now visualize the recorded 8-waypoint predictions, following the paper's orange trajectory style.
@@ -84,15 +84,7 @@ The complete trajectory release contains **308,119 scenes**: 103,288 Navtrainval
 
 Reported results include **95.55 NAVTEST PDMS** for DriveSTA-Scale, **91.32 NAVTEST EPDMS / 56.13 NAVHARD EPDMS** for its proposal planner, and **56.09 route completion / 46.69 HD-Score** for the refined planner on 345 HUGSIM scenarios. These are existing experimental results, not new benchmark runs for this packaging update.
 
-### Ultra checkpoints
-
-| Ultra checkpoint | Epoch | NAVTEST PDMS ↑ | HUGSIM 345 RC / HD-Score ↑ | HUGSIM 436 RC / HD-Score ↑ |
-| :--- | ---: | ---: | ---: | ---: |
-| [S1 · Shared proposal](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s1.ckpt?download=true) | 23 | 95.51 | 55.02 / 46.34 | 51.65 / 43.37 |
-| [S2 · NAVTEST](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_navtest.ckpt?download=true) | 16 | **95.95** | — | — |
-| [S2 · HUGSIM](https://huggingface.co/Rtwotwo/DriveSTA/resolve/main/weights/Checkpoints/ultra_s2_hugsim.ckpt?download=true) | 11 | 95.85 | **57.71 / 48.45** | **53.55 / 44.91** |
-
-NAVTEST covers 12,146 NAVSIM v1 scenes. The two HUGSIM columns refer to separate closed-loop evaluations. Each pair gives route completion (RC) followed by HD-Score, both on a 0–100 scale. A dash means we report the other S2 checkpoint for that benchmark.
+### Ultra inference
 
 Both S2 checkpoints started from the same S1 model. Each file is self-contained for inference. The 308k collection supplied 299,580 eligible training scenes (103,263 Navtrainval and 196,317 SimScale).
 
